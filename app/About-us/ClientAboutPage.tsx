@@ -14,28 +14,32 @@ export default function ClientAboutPage() {
       title: "HoD Technical Operations",
       desc: "Responsible for managing network operations and service delivery with focus on excellence.",
       experience: "15+ Years",
-      department: "Technical"
+      department: "Technical",
+      image: ""
     },
     {
       name: "Farrukh Hussain",
       title: "HoD Commercial",
       desc: "Drives commercial strategy, partnerships and business growth across all verticals.",
       experience: "12+ Years",
-      department: "Business"
+      department: "Business",
+      image: ""
     },
     {
       name: "Ashraf Khan",
       title: "HoD Finance",
       desc: "Guides financial planning and operational budgets ensuring sustainability.",
       experience: "18+ Years",
-      department: "Finance"
+      department: "Finance",
+      image: ""
     },
     {
       name: "Shamim Sharafat",
       title: "HoD Credit & Collection",
       desc: "Oversees credit workflows, client invoicing and receivables management.",
       experience: "10+ Years",
-      department: "Operations"
+      department: "Operations",
+      image: ""
     },
   ]
 
@@ -265,12 +269,23 @@ export default function ClientAboutPage() {
                 className="group"
               >
                 <div className="premium-card h-full overflow-hidden">
-                  {/* Monogram panel (no leadership photos are published yet) */}
+                  {/* Leadership portrait with monogram fallback */}
                   <div className="grain relative isolate flex h-56 items-center justify-center overflow-hidden bg-gray-950">
                     <div className="absolute -right-10 -top-10 -z-10 h-40 w-40 rounded-full bg-red-600/30 blur-[70px] transition-all duration-700 group-hover:bg-red-600/50" />
-                    <span className="text-6xl font-semibold text-white" style={{ letterSpacing: "-0.04em" }}>
-                      {leader.name.split(" ").map((n) => n[0]).slice(0, 2).join("")}
-                    </span>
+                    {leader.image ? (
+                      <Image
+                        src={leader.image}
+                        alt={leader.name}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+                        className="object-cover"
+                        unoptimized
+                      />
+                    ) : (
+                      <span className="text-6xl font-semibold text-white" style={{ letterSpacing: "-0.04em" }}>
+                        {leader.name.split(" ").map((n) => n[0]).slice(0, 2).join("")}
+                      </span>
+                    )}
                     <div className="absolute right-4 top-4 rounded-full bg-red-600 px-3 py-1 text-xs font-semibold text-white">
                       {leader.experience}
                     </div>
